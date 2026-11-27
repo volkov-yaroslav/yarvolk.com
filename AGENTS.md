@@ -23,6 +23,8 @@ Lightweight rules for agents in this repository.
 - Keep names, company names, product names, software names, project titles, and universal terms like `SEO` in English unless localization is clearly better.
 - Localized content must read naturally, not like half-English hybrids. Translate generic words and phrases fully, and feel free to adapt wording for readability instead of mirroring English literally.
 
+7. For portfolio screenshots, dismiss popups and hide chatbots, floating widget launchers, and cookie banners in the capture browser. Check all four edges of the final crop. Reframe the shot or temporarily hide distracting slivers of neighboring images, cards, or sections in the capture browser.
+
 ## Quick Pre-Push
 
 1. `git status --short`

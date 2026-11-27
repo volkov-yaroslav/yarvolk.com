@@ -27,9 +27,9 @@ type LocaleText = {
     portfolio: string;
     blog: string;
     about: string;
-    contact: string;
     privacy: string;
     buyCoffee: string;
+    letsTalk: string;
   };
   footer: {
     clickToGetStarted: string;
@@ -37,6 +37,7 @@ type LocaleText = {
     rightsReserved: string;
   };
   home: {
+    selectedWork: string;
     allWorks: string;
     allPosts: string;
   };
@@ -60,7 +61,6 @@ type LocaleText = {
     whatsapp: string;
     notFound: string;
     backToHome: string;
-    noReviews: string;
   };
   contact: {
     nameLabel: string;
@@ -75,7 +75,6 @@ type LocaleText = {
     whatsappIntro: string;
     whatsappNamePrefix: string;
     whatsappEmailPrefix: string;
-    fallbackError: string;
   };
 };
 
@@ -86,8 +85,8 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       intlLocale: "en-US",
       nativeName: "English",
       label: "EN",
-      siteTitle: "Yaroslav Volkov — WordPress Developer & Digital Solutions",
-      siteDescription: "I build WordPress websites, e-commerce stores, and business automations that help companies grow.",
+      siteTitle: "Yaroslav Volkov | Websites for Small Businesses",
+      siteDescription: "Independent web developer building business websites and online stores, with optional hosting and monthly updates after launch.",
     },
     routes: {
       home: "Home",
@@ -102,9 +101,9 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       portfolio: "Portfolio",
       blog: "Blog",
       about: "About",
-      contact: "Contact",
       privacy: "Privacy policy",
       buyCoffee: "Buy me a coffee",
+      letsTalk: "Let’s talk",
     },
     footer: {
       clickToGetStarted: "Click to get started",
@@ -112,6 +111,7 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       rightsReserved: "All rights reserved.",
     },
     home: {
+      selectedWork: "Selected Work",
       allWorks: "All Works",
       allPosts: "All Posts",
     },
@@ -135,22 +135,20 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       whatsapp: "WhatsApp",
       notFound: "Page Not Found",
       backToHome: "Back to home",
-      noReviews: "No reviews available",
     },
     contact: {
       nameLabel: "Name",
       namePlaceholder: "Your name",
       emailLabel: "Contact email",
       emailPlaceholder: "you@example.com",
-      messageLabel: "Additional info",
-      messagePlaceholder: "Tell me about your project",
+      messageLabel: "What do you need help with?",
+      messagePlaceholder: "What does your business do, and what should your website help customers do?",
       sendMessage: "Send Message",
       sending: "Sending...",
       chatOnWhatsApp: "Chat on WhatsApp",
       whatsappIntro: "Hello, Yaroslav. How are you doing?",
       whatsappNamePrefix: "My name is",
       whatsappEmailPrefix: "My contact email:",
-      fallbackError: "Something went wrong. Please try again.",
     },
   },
   ua: {
@@ -159,8 +157,8 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       intlLocale: "uk-UA",
       nativeName: "Українська",
       label: "UA",
-      siteTitle: "Ярослав Волков — WordPress-розробник і цифрові рішення",
-      siteDescription: "Я створюю WordPress-сайти, інтернет-магазини та бізнес-автоматизації, які допомагають компаніям зростати.",
+      siteTitle: "Ярослав Волков | Сайти для малого бізнесу",
+      siteDescription: "Створюю сайти та інтернет-магазини для бізнесу. Після запуску за бажанням можу взяти на себе хостинг і щомісячні оновлення.",
     },
     routes: {
       home: "Головна",
@@ -175,9 +173,9 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       portfolio: "Портфоліо",
       blog: "Блог",
       about: "Про мене",
-      contact: "Контакти",
       privacy: "Політика конфіденційності",
       buyCoffee: "Пригостити кавою",
+      letsTalk: "Поговорімо",
     },
     footer: {
       clickToGetStarted: "Натисни, щоб почати",
@@ -185,6 +183,7 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       rightsReserved: "Усі права захищено.",
     },
     home: {
+      selectedWork: "Вибрані роботи",
       allWorks: "Усі роботи",
       allPosts: "Усі пости",
     },
@@ -208,22 +207,20 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       whatsapp: "WhatsApp",
       notFound: "Сторінку не знайдено",
       backToHome: "На головну",
-      noReviews: "Відгуків поки немає",
     },
     contact: {
       nameLabel: "Ім'я",
       namePlaceholder: "Ваше ім'я",
       emailLabel: "Контактний email",
       emailPlaceholder: "you@example.com",
-      messageLabel: "Додаткова інформація",
-      messagePlaceholder: "Розкажіть про свій проєкт",
+      messageLabel: "З чим вам допомогти?",
+      messagePlaceholder: "Чим займається ваш бізнес і що клієнти мають змогу зробити на сайті?",
       sendMessage: "Надіслати",
       sending: "Надсилання...",
       chatOnWhatsApp: "Чат в WhatsApp",
       whatsappIntro: "Привіт, Ярославе. Як справи?",
       whatsappNamePrefix: "Мене звати",
       whatsappEmailPrefix: "Мій email:",
-      fallbackError: "Щось пішло не так. Спробуйте ще раз.",
     },
   },
   pl: {
@@ -232,8 +229,8 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       intlLocale: "pl-PL",
       nativeName: "Polski",
       label: "PL",
-      siteTitle: "Yaroslav Volkov — Programista WordPress i rozwiązania cyfrowe",
-      siteDescription: "Tworzę strony WordPress, sklepy internetowe i automatyzacje biznesowe, które pomagają firmom rosnąć.",
+      siteTitle: "Yaroslav Volkov | Strony internetowe dla małych firm",
+      siteDescription: "Tworzę strony i sklepy internetowe dla firm. Po uruchomieniu strony mogę też zająć się hostingiem i comiesięcznymi aktualizacjami.",
     },
     routes: {
       home: "Strona główna",
@@ -248,9 +245,9 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       portfolio: "Portfolio",
       blog: "Blog",
       about: "O mnie",
-      contact: "Kontakt",
       privacy: "Polityka prywatności",
       buyCoffee: "Postaw mi kawę",
+      letsTalk: "Porozmawiajmy",
     },
     footer: {
       clickToGetStarted: "Kliknij, aby zacząć",
@@ -258,6 +255,7 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       rightsReserved: "Wszelkie prawa zastrzeżone.",
     },
     home: {
+      selectedWork: "Wybrane realizacje",
       allWorks: "Wszystkie realizacje",
       allPosts: "Wszystkie wpisy",
     },
@@ -281,22 +279,20 @@ export const localeText: Record<SiteLocale, LocaleText> = {
       whatsapp: "WhatsApp",
       notFound: "Nie znaleziono strony",
       backToHome: "Wróć do strony głównej",
-      noReviews: "Brak opinii",
     },
     contact: {
       nameLabel: "Imię",
       namePlaceholder: "Twoje imię",
       emailLabel: "Email kontaktowy",
       emailPlaceholder: "you@example.com",
-      messageLabel: "Dodatkowe informacje",
-      messagePlaceholder: "Opowiedz mi o swoim projekcie",
+      messageLabel: "W czym mogę pomóc?",
+      messagePlaceholder: "Czym zajmuje się Twoja firma i co klienci powinni móc zrobić na stronie?",
       sendMessage: "Wyślij",
       sending: "Wysyłanie...",
       chatOnWhatsApp: "Napisz na WhatsApp",
       whatsappIntro: "Cześć, Yaroslav. Jak się masz?",
       whatsappNamePrefix: "Mam na imię",
       whatsappEmailPrefix: "Mój email kontaktowy:",
-      fallbackError: "Coś poszło nie tak. Spróbuj ponownie.",
     },
   },
 };

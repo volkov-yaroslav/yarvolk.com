@@ -1,13 +1,13 @@
 ---
 import { getLocalizedEntry } from "@lib/content";
-import { type SiteLocale } from "@lib/i18n";
+import type { SiteLocale } from "@lib/i18n";
 import { markdownify } from "@utils/textConverter";
 
 import PageHeader from "@components/PageHeader.astro";
 import Layout from "@layouts/Layout.astro";
+import FeaturedBrands from "@components/FeaturedBrands.astro";
 
 import AboutIntro from "@components/AboutIntro.astro";
-import ReviewSlider from "@components/ReviewSlider";
 
 const { locale = "en" } = Astro.props as { locale?: SiteLocale };
 
@@ -16,12 +16,7 @@ if (!aboutPage) {
   return new Response(null, { status: 404, headers: { "content-type": "text/html" } });
 }
 
-const { title, subtitle, about, featuredBy, services, whatClientsSay }: any = aboutPage.data;
-
-const featuredBrandLinks = [
-  "https://www.webmastersdesktop.com/",
-  "https://www.trimnest.com/",
-];
+const { title, subtitle, about, featuredBy, services }: any = aboutPage.data;
 ---
 
 <Layout locale={locale} title={title} description={about.title}>
@@ -29,56 +24,6 @@ const featuredBrandLinks = [
   <section class="py-28 bg-white text-dark">
     <AboutIntro about={about} locale={locale} />
   </section>
-
-  {featuredBy.enable && (
-    <section class="pb-20 md:pb-24 bg-white text-dark overflow-hidden">
-      <div class="container">
-        <div class="row">
-          <div class="col-12 mb-10">
-            <h2 class="text-3xl font-secondary font-medium text-center" data-aos="fade">
-              {featuredBy.title}
-            </h2>
-          </div>
-          <div class="col-12">
-            <div class="flex justify-center items-center flex-wrap">
-              {featuredBy.brands.map((item: string, index: number) => (
-                <div
-                  class={`mx-2 md:mx-3 my-2 min-h-9 md:min-h-16 flex items-center ${index === 0 ? "md:mx-4" : ""}`}
-                  data-aos="fade-left"
-                  data-aos-delay={index * 50}
-                >
-                  {featuredBrandLinks[index] ? (
-                    <a
-                      href={featuredBrandLinks[index]}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open featured brand ${index + 1}`}
-                    >
-                      <img
-                        src={item}
-                        alt="Brand"
-                        width={120}
-                        height={80}
-                        class={`w-auto block ${index === 0 ? "max-h-9 md:max-h-16" : "max-h-5 md:max-h-10"}`}
-                      />
-                    </a>
-                  ) : (
-                    <img
-                      src={item}
-                      alt="Brand"
-                      width={120}
-                      height={80}
-                      class={`w-auto block ${index === 0 ? "max-h-9 md:max-h-16" : "max-h-5 md:max-h-10"}`}
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
 
   {services.enable && (
     <section class="py-28">
@@ -122,25 +67,14 @@ const featuredBrandLinks = [
     </section>
   )}
 
-  <section class="py-20 md:py-28 bg-white text-dark rounded-b-2xl" data-aos="fade-in">
-    <div class="container">
-      <div class="row mb-16 items-end">
-        <div class="col-12 text-center">
-          <span class="font-secondary block text-2xl leading-none text-black/75 mb-4">
-            {whatClientsSay.subtitle}
-          </span>
-          <h2 class="text-4xl md:text-5xl font-secondary font-medium -mt-[6px]">
-            {whatClientsSay.title}
-          </h2>
-        </div>
+  {featuredBy.enable && (
+    <section class="py-20 md:py-24 bg-white text-dark rounded-b-2xl overflow-hidden">
+      <div class="container">
+        <h2 class="mb-10 text-3xl font-secondary font-medium text-center" data-aos="fade">
+          {featuredBy.title}
+        </h2>
+        <FeaturedBrands variant="black" />
       </div>
-      <div class="row justify-center">
-        <div class="lg:col-8">
-          <div class="relative md:px-20 text-center">
-            <ReviewSlider whatClientsSay={whatClientsSay} locale={locale} client:load />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 </Layout>

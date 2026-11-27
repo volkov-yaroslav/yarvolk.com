@@ -2,7 +2,7 @@
 draft: false
 date: "2026-02-15"
 title: "Telegram Bot Yarvolk.com"
-description: "Personal n8n automation that lets me create blog and portfolio drafts for this Astro website directly from Telegram, with AI-assisted writing and optional image publishing."
+description: "Personal n8n automation that lets me create blog and portfolio drafts for this website directly from Telegram, with AI-assisted writing and optional image publishing."
 image: /images/portfolio/telegram-bot-yarvolk-com.webp
 category: "Automation"
 
@@ -20,7 +20,7 @@ projectInfo:
 
 ## Project overview
 
-Telegram Bot Yarvolk.com is a personal automation I built in **n8n** with the help of **Codex** to make publishing to [my personal portfolio website built on Astro JS](/blog/astro-over-wordpress) much faster from my phone.
+Telegram Bot Yarvolk.com is a personal automation I built in **n8n** with the help of **Codex** to make publishing to [my personal portfolio website](/blog/astro-over-wordpress) much faster from my phone.
 
 Instead of opening the repo, creating a new file manually, and handling every content step by hand, I can send a message to a Telegram bot and let the workflow prepare a structured draft directly inside the site codebase.
 
@@ -44,7 +44,7 @@ Before anything else happens, the bot checks whether the user and chat are white
 
 From there, the workflow reads the existing **blog** and **portfolio** MDX files from GitHub, extracts the categories already in use, and passes those real category lists into the AI prompt. That means the generated draft stays aligned with the site instead of inventing random taxonomy.
 
-Once that context is assembled, **OpenAI** generates structured JSON with the title, description, category, body, and file name. A follow-up code node turns that into a valid Astro MDX file and prepares the correct target path inside `src/content/blog` or `src/content/portfolio`.
+Once that context is assembled, **OpenAI** generates structured JSON with the title, description, category, body, and file name. A follow-up code node turns that into an MDX file and prepares the correct target path inside `src/content/blog` or `src/content/portfolio`.
 
 If the Telegram message includes a photo, the workflow downloads it, uploads it to GitHub, and updates the MDX so the image is referenced automatically. If not, it simply publishes the text draft.
 
@@ -52,6 +52,6 @@ The final step creates the file directly in **GitHub** and returns a success mes
 
 ## Result
 
-The result is a practical publishing assistant that turns Telegram into a lightweight writing interface for my Astro site. It is much faster than opening the project manually for every draft, but still structured enough to respect the real content architecture of the repository.
+The result is a practical publishing assistant that turns Telegram into a lightweight writing interface for my site. It is much faster than opening the project manually for every draft, but still structured enough to respect the real content architecture of the repository.
 
 What makes it useful is not just the AI layer. It is the guardrails around it: private access, category awareness, file-path generation, GitHub publishing, and optional image handling. That makes the output far more usable than a generic chatbot response.

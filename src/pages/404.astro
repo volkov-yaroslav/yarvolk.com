@@ -6,7 +6,7 @@ const locale = getLocaleFromPathname(Astro.url.pathname);
 const text = localeText[locale];
 ---
 
-<Layout title={text.common.notFound} locale={locale}>
+<Layout title={text.common.notFound} locale={locale} alternates={[]} enableLocaleRedirect={false}>
   <section class="py-28 text-white rounded-b-2xl h-[60dvh] flex items-center">
     <div class="container">
       <div class="row justify-center">

@@ -3,6 +3,7 @@ import { getEntryBaseSlug, getLocalizedCollection, getLocalizedEntry } from "@li
 import { localizePagePath, localeText, type SiteLocale } from "@lib/i18n";
 
 import Layout from "@layouts/Layout.astro";
+import FeaturedBrands from "@components/FeaturedBrands.astro";
 
 import Banner from "@components/Banner";
 import BlogCard from "@components/BlogCard.astro";
@@ -19,22 +20,20 @@ if (!homepage) {
 
 const { banner, featuredBy, workProcess }: any = homepage.data;
 const portfolioPage = await getLocalizedEntry("pages", "portfolio", locale);
-const allPortfolioItems = await getLocalizedCollection("portfolio", locale);
-const portfolioItems = allPortfolioItems
-  .filter((item) => item.data.category?.toLowerCase() === "website")
-  .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf())
-  .slice(0, 5);
+const featuredSlugs = ["trimnest", "pain-spine", "alltinor", "ac-schnitzer", "regina-unscripted"];
+const portfolioItems = await Promise.all(featuredSlugs.map(async (slug) => {
+  const entry = await getLocalizedEntry("portfolio", slug, locale);
+  if (entry?.data.category?.toLowerCase() !== "website") {
+    throw new Error(`Featured project "${slug}" must be a published website in ${locale}.`);
+  }
+  return entry;
+}));
 
 const blogPage = await getLocalizedEntry("pages", "blog", locale);
 const allBlogs = await getLocalizedCollection("blog", locale);
 const blogs = allBlogs
   .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf())
   .slice(0, 3);
-
-const featuredBrandLinks = [
-  "https://www.webmastersdesktop.com/",
-  "https://www.trimnest.com/",
-];
 ---
 
 <Layout locale={locale} enableLocaleRedirect={locale === "en"}>
@@ -50,40 +49,7 @@ const featuredBrandLinks = [
             </h2>
           </div>
           <div class="col-12">
-            <div class="flex justify-center items-center flex-wrap">
-              {featuredBy.brands_white.map((item: string, index: number) => (
-                <div
-                  class={`mx-2 sm:mx-3 my-2 min-h-9 sm:min-h-16 flex items-center ${index === 0 ? "sm:mx-4" : ""}`}
-                  data-aos="fade-left"
-                  data-aos-delay={index * 50}
-                >
-                  {featuredBrandLinks[index] ? (
-                    <a
-                      href={featuredBrandLinks[index]}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open featured brand ${index + 1}`}
-                    >
-                      <img
-                        src={item}
-                        alt="Brand"
-                        width={120}
-                        height={80}
-                        class={`w-auto h-auto block ${index === 0 ? "max-h-9 sm:max-h-16" : "max-h-5 sm:max-h-10"}`}
-                      />
-                    </a>
-                  ) : (
-                    <img
-                      src={item}
-                      alt="Brand"
-                      width={120}
-                      height={80}
-                      class={`w-auto h-auto block ${index === 0 ? "max-h-9 sm:max-h-16" : "max-h-5 sm:max-h-10"}`}
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
+            <FeaturedBrands variant="white" />
           </div>
         </div>
       </div>
@@ -95,7 +61,7 @@ const featuredBrandLinks = [
       <div class="row mb-16 items-end">
         <div class="sm:col-8 order-2 sm:order-1">
           <h2 class="text-4xl md:text-5xl font-secondary font-medium -mt-[6px] text-center sm:text-left">
-            {portfolioPage?.data.title}
+            {text.home.selectedWork}
           </h2>
         </div>
         <div class="sm:col-4 order-1 sm:order-2 block mb-4 sm:mb-0 text-center sm:text-right">
@@ -108,7 +74,7 @@ const featuredBrandLinks = [
       <div class="row md:gx-4 gy-4">
         {portfolioItems.map((portfolioItem, i) => (
           <div
-            class={`${i % 5 >= 3 ? "sm:col-6" : "lg:col-4 sm:col-6"} ${i === 4 ? "hidden lg:block" : ""} init-delay`}
+            class={`sm:col-6 ${i < 3 ? "lg:col-4" : ""} ${i === 4 ? "mx-auto lg:mx-0" : ""} init-delay`}
             data-aos="fade-up-sm"
             data-aos-duration="500"
             style={{
@@ -121,7 +87,7 @@ const featuredBrandLinks = [
               index={i}
               slug={getEntryBaseSlug(portfolioItem)}
               data={portfolioItem.data}
-              twoColumns={i % 5 >= 3}
+              twoColumns={i >= 3}
               locale={locale}
             />
           </div>

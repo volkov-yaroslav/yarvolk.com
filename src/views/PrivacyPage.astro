@@ -4,6 +4,7 @@ import { type SiteLocale } from "@lib/i18n";
 import { render } from "astro:content";
 
 import PageHeader from "@components/PageHeader.astro";
+import SiteLink from "@components/SiteLink.astro";
 import Layout from "@layouts/Layout.astro";
 
 const { locale = "en" } = Astro.props as { locale?: SiteLocale };
@@ -25,7 +26,7 @@ const { Content } = await render(privacyPage);
       <div class="row justify-center">
         <div class="lg:col-10">
           <div class="content content-dark">
-            <Content />
+            <Content components={{ a: SiteLink }} />
           </div>
         </div>
       </div>

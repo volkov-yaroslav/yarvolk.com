@@ -10,6 +10,7 @@ import {
 import { markdownify } from "@lib/utils/textConverter";
 
 import PortfolioCard from "@components/PortfolioCard.astro";
+import SiteLink from "@components/SiteLink.astro";
 import Layout from "@layouts/Layout.astro";
 
 const { locale = "en", slug } = Astro.props as { locale?: SiteLocale; slug: string };
@@ -91,7 +92,7 @@ const { Content } = await portfolioItem.render();
       <div class="row justify-center" data-aos="fade-in">
         <div class="lg:col-8">
           <article class="content content-light [&_img]:max-w-full [&_img]:w-auto [&_img]:h-auto">
-            <Content />
+            <Content components={{ a: SiteLink }} />
           </article>
         </div>
       </div>

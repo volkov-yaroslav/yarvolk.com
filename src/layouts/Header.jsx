@@ -29,7 +29,6 @@ const Header = ({ locale = "en" }) => {
       { name: text.menu.portfolio, link: localizePortfolioPath(locale) },
       { name: text.menu.blog, link: localizeBlogPath(locale) },
       { name: text.menu.about, link: localizePagePath(locale, "about") },
-      { name: text.menu.contact, link: localizePagePath(locale, "contact") },
     ],
     [locale, text],
   );
@@ -51,12 +50,12 @@ const Header = ({ locale = "en" }) => {
   useEffect(() => {
     const updateIndicator = () => {
       const activeLink = navRef.current?.querySelector(".active");
+      activeLinkRef.current = activeLink;
       if (!activeLink) {
         setIndicatorPosition(null);
         return;
       }
 
-      activeLinkRef.current = activeLink;
       setIndicatorPosition({
         left: activeLink.offsetLeft,
         width: activeLink.offsetWidth,
@@ -104,7 +103,10 @@ const Header = ({ locale = "en" }) => {
   };
 
   const handleLinkMouseLeave = () => {
-    if (!activeLinkRef.current) return;
+    if (!activeLinkRef.current) {
+      setIndicatorPosition(null);
+      return;
+    }
     setIndicatorPosition({
       left: activeLinkRef.current.offsetLeft,
       width: activeLinkRef.current.offsetWidth,
@@ -174,15 +176,13 @@ const Header = ({ locale = "en" }) => {
             ))}
 
             <a
-              href="https://buymeacoffee.com/yarvolk"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={localizePagePath(locale, "contact")}
               className={`py-3 px-[22px] leading-none relative z-20 block text-white hover:text-white/50 xl:hidden ${
                 !mobileNavClosed ? "opacity-100" : "opacity-0"
               }`}
               onClick={() => setMobileNavClosed(true)}
             >
-              {text.menu.buyCoffee}
+              {text.menu.letsTalk}
             </a>
           </nav>
 
@@ -248,14 +248,10 @@ const Header = ({ locale = "en" }) => {
           >
             <div className={`${isActive ? "bg-dark/80" : "bg-dark/50"} backdrop-blur-[10px] rounded-full border border-white/10 px-2 xl:py-2`}>
               <a
-                href="https://buymeacoffee.com/yarvolk"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={localizePagePath(locale, "contact")}
                 className="inline-flex items-center gap-2 rounded-full px-[22px] py-3 leading-none whitespace-nowrap text-white hover:bg-white/10 hover:text-white transition-colors duration-300"
-                aria-label={text.menu.buyCoffee}
               >
-                <span aria-hidden="true">☕</span>
-                <span>{text.menu.buyCoffee}</span>
+                <span>{text.menu.letsTalk}</span>
               </a>
             </div>
           </div>

@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { isExternalWebLink } from "@lib/externalLinks";
+
+type Props = HTMLAttributes<"a">;
+const { href, target, rel, ...props } = Astro.props;
+const external = isExternalWebLink(href);
+const externalRel = [...new Set([...(rel || "").split(/\s+/).filter(Boolean), "noopener", "noreferrer"])].join(" ");
+---
+
+<a {...props} href={href} target={external ? "_blank" : target} rel={external ? externalRel : rel}><slot /></a>

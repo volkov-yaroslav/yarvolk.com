@@ -2,9 +2,9 @@
 import "@styles/components/footer.css";
 
 import siteConfig from "@config/site.config.json";
+import SiteLink from "@components/SiteLink.astro";
 import {
   defaultLocale,
-  getAlternatePaths,
   localeText,
   localizePagePath,
   type SiteLocale,
@@ -13,33 +13,25 @@ import {
 interface Props {
   isContactPage?: boolean;
   locale?: SiteLocale;
-  pathname?: string;
+  languageLinks: Array<{ locale: SiteLocale; href: string }>;
 }
 
 const {
   isContactPage = false,
   locale = defaultLocale,
-  pathname = "/",
+  languageLinks,
 } = Astro.props;
 
 const text = localeText[locale];
-const socialLinks = siteConfig.socialLinks.map((item) => {
-  if (item.fullName !== "WhatsApp") return item;
-
-  return {
-    ...item,
-    link: `https://wa.me/380932404066?text=${encodeURIComponent(localeText[locale].contact.whatsappIntro)}`,
-  };
-});
 const year = new Date().getFullYear();
 const promoItems = Array.from({ length: 8 });
 const footerMenu = [
+  { name: text.menu.buyCoffee, link: "https://buymeacoffee.com/yarvolk" },
   {
     name: text.menu.privacy,
     link: localizePagePath(locale, "privacy"),
   },
 ];
-const languageLinks = getAlternatePaths(pathname);
 const contactPath = localizePagePath(locale, "contact");
 ---
 
@@ -48,6 +40,7 @@ const contactPath = localizePagePath(locale, "contact");
     <div class="mb-20 overflow-hidden">
       <a
         href={contactPath}
+        aria-label={text.menu.letsTalk}
         class="footer-promo relative z-10 w-[1920px] max-w-full mx-auto block cursor-pointer text-4xl md:text-5xl text-white font-secondary font-medium group"
       >
         {[0, 1].map((row) => (
@@ -92,56 +85,41 @@ const contactPath = localizePagePath(locale, "contact");
     </div>
   )}
 
-  <div class="container relative z-10">
-    <div class="row">
-      <div class="lg:col-6 text-center lg:text-left mb-4 order-1">
-        <ul class="inline-flex flex-wrap justify-center lg:grid lg:grid-flow-col lg:auto-cols-max lg:grid-rows-2 lg:justify-start gap-x-6 gap-y-2">
-          {socialLinks.map((item) => (
-            <li class="inline-block hover:opacity-75 transition-op duration-300">
-              <a href={item.link} target="_blank" rel="noopener noreferrer" class="link footer-link">
-                {item.fullName}
-              </a>
-            </li>
-          ))}
-        </ul>
+  <div class="container relative z-10 space-y-5">
+    <div class="flex flex-col items-center gap-4 md:flex-row md:justify-between">
+      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        {siteConfig.socialLinks.map(({ name, link }) => (
+          <li>
+            <SiteLink href={link} class="link footer-link hover:opacity-75">{name}</SiteLink>
+          </li>
+        ))}
+      </ul>
+      <div class="inline-flex items-center rounded-full border border-white/10 bg-white/5 p-1">
+        {languageLinks.map((item) => {
+          const isCurrent = item.locale === locale;
+          return (
+            <a
+              href={item.href}
+              data-locale-switch
+              data-locale={item.locale}
+              class={`footer-link rounded-full px-3 py-1 text-sm transition-colors duration-300 ${
+                isCurrent ? "text-white bg-white/10" : "text-white/70 hover:text-white"
+              }`}
+              aria-current={isCurrent ? "true" : undefined}
+            >
+              {localeText[item.locale].meta.label}
+            </a>
+          );
+        })}
       </div>
-
-      <div class="lg:col-6 text-center lg:text-right order-3 lg:order-4">
-        <ul class="inline-flex flex-wrap justify-center lg:justify-end gap-x-6">
-          {footerMenu.map((item) => (
-            <li class="inline-block hover:opacity-75 transition-op duration-300">
-              <a href={item.link} class="link footer-link text-white/75">
-                {item.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="lg:col-6 text-center lg:text-left mt-3 lg:mt-0 mb-4 lg:mb-0 order-4 lg:order-3">
-        <p class="text-white/75">&copy; {year} Yarvolk. {text.footer.rightsReserved}</p>
-      </div>
-
-      <div class="lg:col-6 text-center lg:text-right mb-4 lg:mb-0 order-2 lg:order-2">
-        <div class="inline-flex items-center rounded-full border border-white/10 bg-white/5 p-1">
-          {languageLinks.map((item) => {
-            const isCurrent = item.locale === locale;
-            return (
-              <a
-                href={item.href}
-                data-locale-switch
-                data-locale={item.locale}
-                class={`footer-link rounded-full px-3 py-1 text-sm transition-colors duration-300 ${
-                  isCurrent ? "text-white bg-white/10" : "text-white/70 hover:text-white"
-                }`}
-                aria-current={isCurrent ? "true" : undefined}
-              >
-                {localeText[item.locale].meta.label}
-              </a>
-            );
-          })}
-        </div>
-      </div>
+    </div>
+    <div class="flex flex-col items-center gap-3 text-center text-white/75 md:flex-row-reverse md:justify-between">
+      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        {footerMenu.map(({ name, link }) => (
+          <li><SiteLink href={link} class="link footer-link hover:opacity-75">{name}</SiteLink></li>
+        ))}
+      </ul>
+      <p>&copy; {year} Yarvolk. {text.footer.rightsReserved}</p>
     </div>
   </div>
 </footer>

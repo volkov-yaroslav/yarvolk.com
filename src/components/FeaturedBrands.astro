@@ -1,0 +1,42 @@
+---
+interface Props {
+  variant: "white" | "black";
+}
+
+const { variant } = Astro.props;
+const white = variant === "white";
+const brands = [
+  { name: "WebmastersDesktop", asset: "01", width: 838, height: 210, href: "https://www.webmastersdesktop.com/",
+    heightClass: white ? "max-h-9 sm:max-h-16" : "max-h-9 md:max-h-16" },
+  { name: "Raptor Media", asset: "raptor-media", width: 1832, height: 411, href: "https://raptormedia.co/",
+    heightClass: white ? "max-h-[21px] sm:max-h-[42px]" : "max-h-[21px] md:max-h-[42px]" },
+  { name: "Trimnest", asset: "02", width: 831, height: 132, href: "https://www.trimnest.com/" },
+  { name: "EXIT15", asset: "03", width: 541, height: 131 },
+  { name: "Un-Advertising", asset: "04", width: 786, height: 144 },
+];
+---
+
+<ul class="flex justify-center items-center flex-wrap">
+  {brands.map(({ name, asset, width, height, href, heightClass }, index) => {
+    const Wrapper = href ? "a" : "span";
+    const regularHeight = white ? "max-h-5 sm:max-h-10" : "max-h-5 md:max-h-10";
+    return (
+      <li
+        class:list={["mx-2 my-2 min-h-9 flex items-center", white ? "sm:min-h-16" : "md:min-h-16",
+          index === 0 ? (white ? "sm:mx-4" : "md:mx-4") : (white ? "sm:mx-3" : "md:mx-3")]}
+        data-aos="fade-left"
+        data-aos-delay={index * 50}
+      >
+        <Wrapper {...href && { href, target: "_blank", rel: "noopener noreferrer" }}>
+          <img
+            src={`/images/brands/${asset}${white ? "-white" : ""}.svg`}
+            alt={name}
+            width={width}
+            height={height}
+            class:list={["block w-auto h-auto", heightClass ?? regularHeight]}
+          />
+        </Wrapper>
+      </li>
+    );
+  })}
+</ul>

@@ -27,7 +27,7 @@ yarvolk.com is a static Astro website that presents services, portfolio projects
 
 ## Source of truth in this repository
 - Site metadata: `src/config/site.config.json`
-- Navigation: `src/config/menus.json`
+- Navigation: `src/layouts/Header.jsx` and `src/layouts/Footer.astro`
 - Page content: `src/content/pages/*.mdx`
 - Blog content: `src/content/blog/*.mdx`
 - Portfolio content: `src/content/portfolio/*.mdx`

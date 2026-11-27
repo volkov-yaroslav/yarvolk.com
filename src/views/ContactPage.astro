@@ -19,20 +19,21 @@ const { formEndpoint, mailSubject, successMessage, errorMessage } = contactForm;
 const whatsappNumber = "380932404066";
 ---
 
-<Layout locale={locale} title={title} description={subtitle}>
+<Layout locale={locale} title={title} description={contactForm.intro}>
   <PageHeader title={title} subtitle={subtitle} locale={locale} />
 
   <section class="py-20 md:py-28 bg-white text-dark rounded-b-2xl">
     <div class="container">
       <div class="row justify-center">
         {contactForm && (
-          <div class="md:col-10 lg:col-5 mb-24 lg:mb-0" data-aos="fade-up-sm">
-            <h2 class="text-3xl font-medium mb-10 -mt-[6px]">{contactForm.title}</h2>
+          <div class="md:col-10 lg:col-5 mb-24 lg:mb-0">
+            <h2 class="text-3xl font-medium mb-3 -mt-[6px]">{contactForm.title}</h2>
+            <p class="mb-8 text-black/75">{contactForm.intro}</p>
             <form
               id="contact-form"
               class="pr-0 lg:pr-8"
               method="POST"
-              data-form-endpoint={formEndpoint}
+              action={formEndpoint}
               data-whatsapp-number={whatsappNumber}
             >
               <input class="hidden" type="hidden" name="_subject" value={mailSubject} />
@@ -41,7 +42,8 @@ const whatsappNumber = "380932404066";
                 <input
                   type="text"
                   id="full_name"
-                  name="full_name"
+                  name="name"
+                  autocomplete="name"
                   placeholder={text.contact.namePlaceholder}
                   class="border border-light/90 rounded-lg bg-white h-12 w-full px-4 py-4 focus:border-dark/50 outline-none focus-visible:outline-none focus-visible:shadow-none focus-visible:!bg-transparent transition-all duration-300 focus:bg-red-300"
                   required
@@ -53,6 +55,7 @@ const whatsappNumber = "380932404066";
                   type="email"
                   id="email"
                   name="email"
+                  autocomplete="email"
                   placeholder={text.contact.emailPlaceholder}
                   class="border border-light/90 rounded-lg bg-white h-12 w-full px-4 py-4 focus:border-dark/50 outline-none focus-visible:outline-none focus-visible:shadow-none focus-visible:!bg-transparent transition-all duration-300"
                   required
@@ -63,6 +66,7 @@ const whatsappNumber = "380932404066";
                 <textarea
                   id="message"
                   name="message"
+                  required
                   rows="4"
                   class="border border-light/90 rounded-lg bg-white w-full px-4 py-4 focus:border-dark/50 outline-none focus-visible:outline-none focus-visible:shadow-none focus-visible:!bg-transparent transition-all duration-300"
                   placeholder={text.contact.messagePlaceholder}
@@ -125,14 +129,14 @@ const whatsappNumber = "380932404066";
                   <h3>
                     <button
                       type="button"
-                      class="w-full text-left py-5 pr-12 relative"
+                      class="flex w-full items-center justify-between gap-4 py-5 text-left"
                       aria-expanded="false"
                     >
                       <span class="block text-lg font-medium">{item.question}</span>
-                      <span class="absolute right-0 top-5 text-2xl leading-none">
-                        <svg class="opacity-100 group-[.accordion-active]:opacity-0 transition-all absolute top-0" xmlns="http://www.w3.org/2000/svg" height="0.8em" viewBox="0 0 448 512"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z" fill="currentColor" /></svg>
-                        <svg class="opacity-0 group-[.accordion-active]:opacity-100 transition-all absolute top-0" xmlns="http://www.w3.org/2000/svg" height="0.8em" viewBox="0 0 448 512"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z" fill="currentColor" /></svg>
-                      </span>
+                      <svg class="shrink-0" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <path d="M3 10h14" />
+                        <path class="group-[.accordion-active]:opacity-0" d="M10 3v14" />
+                      </svg>
                     </button>
                   </h3>
                   <div
@@ -154,7 +158,6 @@ const whatsappNumber = "380932404066";
     type="module"
     is:inline
     define:vars={{
-      fallbackError: text.contact.fallbackError,
       sendMessageLabel: text.contact.sendMessage,
       sendingLabel: text.contact.sending,
       whatsappIntro: text.contact.whatsappIntro,
@@ -176,7 +179,6 @@ const whatsappNumber = "380932404066";
         return;
       }
 
-      const formEndpoint = form.getAttribute("data-form-endpoint");
       const whatsappNumber = form.getAttribute("data-whatsapp-number");
 
       const updateWhatsAppLink = () => {
@@ -201,50 +203,30 @@ const whatsappNumber = "380932404066";
 
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (sendBtn.disabled) return;
+        successEl.style.display = errorEl.style.display = "none";
         sendBtn.disabled = true;
         sendBtn.innerHTML = `<span>${sendingLabel}</span>`;
 
-        const formData = {
-          name: form.elements.full_name.value,
-          email: form.elements.email.value,
-          _replyto: form.elements.email.value,
-          _subject: form.elements._subject.value,
-          message: form.elements.message.value,
-        };
-
         try {
-          const response = await fetch(formEndpoint, {
+          const response = await fetch(form.action, {
             method: "POST",
-            mode: "cors",
-            referrerPolicy: "origin-when-cross-origin",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify(formData),
+            headers: { Accept: "application/json" },
+            body: new FormData(form),
           });
-
-          const rawText = await response.text();
-          let result = null;
-
-          try {
-            result = JSON.parse(rawText);
-          } catch {
-            result = { success: false };
-          }
-
-          if (response.ok && !result?.errors) {
-            form.reset();
-            updateWhatsAppLink();
-            successEl.style.display = "block";
-            errorEl.style.display = "none";
-            successEl.scrollIntoView({ behavior: "smooth", block: "center" });
-          } else {
+          const result = await response.json();
+          // Formspree supplies a next URL after accepting a submission.
+          if (!response.ok || result?.error || result?.errors || typeof result?.next !== "string") {
             throw new Error("Form submission failed");
           }
+          form.reset();
+          updateWhatsAppLink();
+          successEl.style.display = "block";
+          successEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          window.dataLayer ||= [];
+          window.dataLayer.push({ event: "generate_lead", form_id: form.id });
         } catch {
           successEl.style.display = "none";
-          errorEl.textContent = fallbackError;
           errorEl.style.display = "block";
         } finally {
           sendBtn.disabled = false;
@@ -255,11 +237,13 @@ const whatsappNumber = "380932404066";
       const accordions = document.querySelectorAll(".accordion");
       const openAccordion = (accordion) => {
         const content = accordion.querySelector(".accordion-content");
+        accordion.querySelector("button").setAttribute("aria-expanded", "true");
         accordion.classList.add("accordion-active");
         content.style.maxHeight = `${content.scrollHeight}px`;
       };
       const closeAccordion = (accordion) => {
         const content = accordion.querySelector(".accordion-content");
+        accordion.querySelector("button").setAttribute("aria-expanded", "false");
         accordion.classList.remove("accordion-active");
         content.style.maxHeight = null;
       };

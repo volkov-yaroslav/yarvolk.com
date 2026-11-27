@@ -4,6 +4,7 @@ import { getCategoryLabel, localeText, localizeBlogPath, type SiteLocale } from 
 import { formatDate } from "@utils/formatDate";
 
 import SharePost from "@components/SharePost.astro";
+import SiteLink from "@components/SiteLink.astro";
 import Layout from "@layouts/Layout.astro";
 
 const { locale = "en", slug } = Astro.props as { locale?: SiteLocale; slug: string };
@@ -52,7 +53,7 @@ const { Content } = await post.render();
           <div class="w-full lg:flex lg:flex-nowrap pt-20">
             <div class="lg:order-2 lg:pl-12 xl:pl-24">
               <article class="content content-light">
-                <Content />
+                <Content components={{ a: SiteLink }} />
               </article>
             </div>
 

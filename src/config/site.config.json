@@ -1,7 +1,5 @@
 {
   "metaData": {
-    "title" : "Yaroslav Volkov — WordPress Developer & Digital Solutions",
-    "description" : "I build WordPress websites, e-commerce stores, and business automations that help companies grow.",
     "ogImage" : "/images/ogimage.jpg",
     "keywords" : "WordPress Developer, Web Development, E-commerce, Business Automations, Wroclaw"
   },
@@ -19,80 +17,8 @@
   },
 
   "socialLinks" : [
-    {
-      "name": "IN",
-      "fullName": "Linkedin",
-      "link": "https://www.linkedin.com/in/yarvolk"
-    },
-    {
-      "name": "GH",
-      "fullName": "GitHub",
-      "link": "https://github.com/volkov-yaroslav"
-    },
-    {
-      "name": "WP",
-      "fullName": "WordPress",
-      "link": "https://profiles.wordpress.org/yarvolk/"
-    },
-    {
-      "name": "FV",
-      "fullName": "Fiverr",
-      "link": "https://www.fiverr.com/yarvolk"
-    },
-    {
-      "name": "X",
-      "fullName": "X",
-      "link": "https://x.com/yarvolk"
-    },
-    {
-      "name": "RD",
-      "fullName": "Reddit",
-      "link": "https://www.reddit.com/user/yarvolk/"
-    },
-    {
-      "name": "IG",
-      "fullName": "Instagram",
-      "link": "https://www.instagram.com/yarvolk"
-    },
-    {
-      "name": "FB",
-      "fullName": "Facebook",
-      "link": "https://www.facebook.com/yarvolk/"
-    },
-    {
-      "name": "TG",
-      "fullName": "Telegram",
-      "link": "https://t.me/yarvolk"
-    },
-    {
-      "name": "WA",
-      "fullName": "WhatsApp",
-      "link": "https://wa.me/380932404066?text=Hello%2C%20Yaroslav.%20How%20are%20you%20doing%3F"
-    },
-    {
-      "name": "YT",
-      "fullName": "YouTube",
-      "link": "https://www.youtube.com/@yarvolk"
-    },
-    {
-      "name": "TIKTOK",
-      "fullName": "TikTok",
-      "link": "https://www.tiktok.com/@volkovyaroslav"
-    },
-    {
-      "name": "SP",
-      "fullName": "Spotify",
-      "link": "https://open.spotify.com/user/1241365560"
-    },
-    {
-      "name": "OS",
-      "fullName": "OpenSea",
-      "link": "https://opensea.io/yarvolk"
-    },
-    {
-      "name": "STRIPE",
-      "fullName": "Stripe",
-      "link": "https://profile.stripe.com/@yarvolk"
-    }
+    { "name": "Instagram", "link": "https://www.instagram.com/yarvolk" },
+    { "name": "TikTok", "link": "https://www.tiktok.com/@volkovyaroslav" },
+    { "name": "YouTube", "link": "https://www.youtube.com/@yarvolk" }
   ]
 }

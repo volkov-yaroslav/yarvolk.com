@@ -1,5 +1,6 @@
 import { slug } from "github-slugger";
 import { marked } from "marked";
+import { isExternalWebLink } from "@lib/externalLinks";
 
 // slugify
 export const slugify = (content: string) => {
@@ -69,9 +70,9 @@ export const markdownify = (content: string, div?: boolean): string => {
   const decoded = htmlEntityDecoder(textContent as string);
   // Force external links to open in a new tab
   return decoded.replace(
-    /<a\s+([^>]*href="https?:\/\/[^"]+"[^>]*)>/g,
-    (match, attrs) => {
-      if (/\btarget=/.test(attrs)) return match;
+    /<a\s+([^>]*\bhref="([^"]+)"[^>]*)>/gi,
+    (match, attrs, href) => {
+      if (!isExternalWebLink(href) || /\btarget=/.test(attrs)) return match;
       return `<a ${attrs} target="_blank" rel="noopener noreferrer">`;
     }
   );
