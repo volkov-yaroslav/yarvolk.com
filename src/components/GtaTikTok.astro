@@ -1,0 +1,30 @@
+---
+import type { SiteLocale } from '@lib/i18n';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const labels = {
+  en: { title: 'My GTA VI launch video', link: 'Watch on TikTok' },
+  ua: { title: 'Моє відео до виходу GTA VI', link: 'Переглянути в TikTok' },
+  pl: { title: 'Mój film z okazji premiery GTA VI', link: 'Obejrzyj na TikToku' },
+}[locale];
+---
+
+<div class="not-prose my-8">
+  <iframe
+    class="mx-auto block aspect-[9/16] h-auto w-full max-w-[325px] rounded-xl border-0 bg-[#171717]"
+    src="https://www.tiktok.com/player/v1/7709908816774696224?embed_from=webapp_share&music_info=1&description=0&autoplay=0&muted=1"
+    title={labels.title}
+    width="325"
+    height="578"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+    loading="lazy"
+  ></iframe>
+  <p class="mt-4 text-center text-sm">
+    <a class="underline underline-offset-4" href="https://www.tiktok.com/@volkovyaroslav/video/7709908816774696224" target="_blank" rel="noopener noreferrer">{labels.link}</a>
+  </p>
+</div>

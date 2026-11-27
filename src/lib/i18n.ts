@@ -342,6 +342,18 @@ const categoryLabels = {
       pl: "Fotografia",
     },
   },
+  "off-topic": {
+    singular: {
+      en: "Off Topic",
+      ua: "Поза темою",
+      pl: "Poza tematem",
+    },
+    plural: {
+      en: "Off Topic",
+      ua: "Поза темою",
+      pl: "Poza tematem",
+    },
+  },
   automation: {
     singular: {
       en: "Automation",
